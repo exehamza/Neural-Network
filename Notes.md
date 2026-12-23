@@ -6,7 +6,7 @@ Let’s say we train a model to classify cats and dogs, and we test it by giving
 
 It got 0/3 right, so it obviously did pretty bad. But 1/3 is a better a score than 0/3, and 2/3 even more so. We can quantify the rate of errors through cost, with a basic implementation as follows:
 
-> $$Cost = \frac{\text{Number of Errors}}{\text{Number of Total Predictions}}$$
+ $$Cost = \frac{\text{Number of Errors}}{\text{Number of Total Predictions}}$$
 
 
 So in the case of our super trash model, out of 3 predictions it made 3 wrong guesses, so the cost = 3/3 = 1, which is the highest cost for the model.
@@ -29,7 +29,9 @@ When you have to crunch several hundreds of numbers together (as you often have 
 
 For example, how would you represent (2 * 1) + (3 * 5) + (2 * 2) concisely? Like so:
 
-![[Notes-2026-12-22.png|317]]
+$$
+\begin{bmatrix} 2 & 3 & 2 \end{bmatrix} \cdot \begin{bmatrix} 1 & 5 & 2 \end{bmatrix}
+$$
 
 ## Transposition
 
@@ -37,7 +39,9 @@ Transposition is a simple concept. You transpose a matrix by just switching arou
 
 In the below example, we transpose a 3 x 2 matrix into a 2 x 3 matrix. The “T” symbol just means we are transposing the matrix.
 
-![[Notes-2026-12-22-1.png|360]]
+$$
+\begin{bmatrix} 5 & 6 \\ 7 & 8 \\ 9 & 10 \end{bmatrix}^T = \begin{bmatrix} 5 & 7 & 9 \\ 6 & 8 & 10 \end{bmatrix}
+$$
 
 The first column of the matrix becomes the first row in the new transposed matrix.
 
@@ -47,12 +51,17 @@ Why is transposition important? Because it lets us multiply two matrices togethe
 
 Let's take the following example:
 
-![[Notes-2026-12-22-2.png|517]]
+$$
+\begin{bmatrix} 2 & 3 \\ 1 & 4 \end{bmatrix} \begin{bmatrix} 5 & 6 \\ 7 & 8 \\ 9 & 10 \end{bmatrix} = \text{you just can't do it}
+$$
+
 2x2 times a 3x2 matrix is impossible
 
 But what if we transpose that 3 x 2 matrix into a 2 x 3 matrix?
 
-![[Notes-2026-12-22-3.png|473]]
+$$
+\begin{bmatrix} 2 & 3 \\ 1 & 4 \end{bmatrix} \begin{bmatrix} 5 & 7 & 9 \\ 6 & 8 & 10 \end{bmatrix} = \begin{bmatrix} 28 & 38 & 48 \\ 29 & 39 & 49 \end{bmatrix}
+$$
 
 Transposition allows us to multiply two matrices together without changing the order (which as you learned before, order matters).
 
@@ -60,7 +69,9 @@ Matrix transposition also gives us great flexibility in matrix multiplication ac
 
 This is known as Law of Transposition:
 
-![[Notes-2026-12-22-4.png|331]]
+$$
+(W X)^T = X^T W^T
+$$
 
 # Derivatives
 
@@ -68,7 +79,9 @@ This is known as Law of Transposition:
 
 How would we find f’(x) for this?
 
-![[Notes-2026-12-22-5.png|319]]
+$$
+f(x) = \sum_{i=1}^{10} x
+$$
 
 You could just do the sum first and then take the derivative, which would get you f(x) = 10x, which makes f’(x) = 10. Let’s think a bit smarter.
 
@@ -76,13 +89,17 @@ Since the summation just sums up all the terms, we can just use the derivative s
 
 So the first step is to find the derivative of x, which is 1. Then we just sum up those ones.
 
-![[Notes-2026-12-22-6.png|350]]
+$$
+f'(x) = \sum_{i=1}^{10} 1 = 10
+$$
 
 ##  Calculating derivatives: Chain rule
 
 We can rewrite the chain rule as follows:
 
-![[Notes-2026-12-22-7.png|420]]
+$$
+\frac{d}{dx} f(g(x)) = \frac{df}{dg} \frac{dg}{dx}
+$$
 
 
 ## Calculating derivatives: Special derivatives
@@ -130,7 +147,9 @@ This is the heart of machine learning — **gradient descent**. Let’s say that
 
 The gradient of C is denoted as ∇C, which is just the collection of all the partial derivatives of C with respect to each one of its 1000 variables:
 
-![[Notes-2026-12-22-8.png|680]]
+$$
+\nabla C = \begin{bmatrix} \frac{\partial C}{\partial w_1} & \frac{\partial C}{\partial w_2} & \dots & \frac{\partial C}{\partial w_{1000}} \end{bmatrix}
+$$
 
 It’s just a vector. The partial derivative of cost with respect to its first variable, ∂C/∂w_1 becomes the first entry, and then so on until ∂C/∂w_1000.
 
@@ -158,7 +177,9 @@ The function v is made up of the variables x and y, and x is made up of a, and y
 
 If we want to find ∂v/∂a, we need to travel from v to x, giving us ∂v/∂x, and then from x to a, giving me ∂x/∂a. We then multiply them together to create the chain rule:
 
-![[Notes-2026-12-22-9.png|412]]
+$$
+\frac{\partial v}{\partial a} = \frac{\partial v}{\partial x} \frac{\partial x}{\partial a}
+$$
 
 
 # The Perceptron Model
@@ -172,7 +193,7 @@ So following that biological intuition, we represent networks as a collection of
 - Each node has a numeric value.
 - We connect nodes to other nodes using **weights**, which work as multipliers to values.
 
-![meow](./Attachments/Notes-2026-12-22-10.png)
+![alt text](image.png)
 
 In this first layer, we have two nodes. We observe three things:
 
@@ -264,7 +285,7 @@ We count layers starting at the first hidden layer, excluding the input layer (i
 
 Let's take the following example:
 
-![meow](./Attachments/Notes-2026-12-22-23.png)
+![alt text](image-2.png)
 
 In the above network, we have two hidden layers and one output layer, so we have **3** layers total.
 
@@ -274,7 +295,9 @@ For counting nodes, we represent the number of nodes in each layer with $n^{(1)}
 
 Let’s write out all the layer size notations for $n^{(1)}$ for all layer numbers:
 
-![[Notes-2026-12-22-16.png|680]]
+$$
+n^{[0]} = 2, n^{[1]} = 3, n^{[2]} = 3, n^{[3]} = 1
+$$
 
 ## Weights
 
@@ -292,7 +315,7 @@ We found out how many weights there are in between the 0th and 1st layers, but w
 
 Here l=1, so n^[l] = 3 (number of nodes in layer 1), and n^[l-1] = 2 (number of nodes in layer 0). We get 3*2 = 6 weights, just like before.
 
-![meow](./Attachments/Notes-2026-12-22-18.png)
+![alt text](image-4.png)
 
 Here is our goal:
 
@@ -319,13 +342,17 @@ So we want to create a matrix multiplication equation that multiplies a 2 x 1 ma
 
 Let’s try it out:
 
-![[Notes-2026-12-22-19.png|556]]
+$$
+\begin{bmatrix} 2 \\ 3 \end{bmatrix} \begin{bmatrix} 5 & 6 & 7 \\ 8 & 9 & 10 \end{bmatrix} = \begin{bmatrix} ? \\ ? \\ ? \end{bmatrix}
+$$
 
  Our dimensions are wrong! We can’t multiply a 2 x 1 matrix by a 2 x 3 matrix since the middle dimensions don’t match up.
 
 Let’s try again via the transposing the column vector to be a row vector instead.
 
-![[Notes-2026-12-22-20.png|680]]
+$$
+\begin{bmatrix} 2 & 3 \end{bmatrix} \begin{bmatrix} 5 & 6 & 7 \\ 8 & 9 & 10 \end{bmatrix} = \begin{bmatrix} 2 * 5 + 3 * 8 \\ 2 * 6 + 3 * 9 \\ 2 * 7 + 3 * 10 \end{bmatrix}
+$$
 
 Ok, so this works. Notice how we got the exact same answers when we did the dot product manually, but now we have a concise representation of all the node values in the 1st layer.
 
@@ -335,7 +362,9 @@ Although this is a perfectly fine solution (and a lot better than the dot produc
 
 Remember that if you have two matrices M₁ and M₂ and then you multiply them together, then the law of transposition states the following: (M₁M₂)ᵀ = M₂ᵀ M₁ᵀ.
 
-![[Notes-2026-12-22-21.png|680]]
+$$
+\begin{bmatrix} 5 & 8 \\ 6 & 9 \\ 7 & 10 \end{bmatrix} \begin{bmatrix} 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 2 * 5 + 3 * 8 \\ 2 * 6 + 3 * 9 \\ 2 * 7 + 3 * 10 \end{bmatrix}
+$$
 
 Now that we represented our weight matrix as a 3 x 2 matrix, we can extrapolate that process for any layer.
 
@@ -371,3 +400,226 @@ In general, we follow this rule to find the dimensions of the biases in a layer:
 We now have all the building blocks we need to understand how neural networks compute an output in the feed-forward process:
 
 # Feed Forward
+
+Feed forward is the idea of calculating all node values for each layer, continuing until you reach the final layer and calculate the final output.
+
+Consider the final output to just be the calculate values of the nodes in the last layer: the output layer.
+
+However, to calculate the output layer, we need to calculate all the previous hidden layers. In a nutshell, that is feed forward.
+
+There’s almost nothing new here — we just have to generalize the process.
+
+## The Feed Forward Process
+
+Let’s go back to our example, but now to generalize feed forward we need to describe this mathematical process using our neural network notation:
+
+![alt text](image-5.png)
+
+For now, let’s represent the column vector matrix of nodes in a layer as z^[l] for some layer l.
+
+Let’s write out what we know:
+
+z^[0] : the 2 x 1 matrix of elements [3, 2], representing the 0th layer.
+z^[1] : the 2 x 1 matrix representing the 1st layer.
+W^[1]: the 2 x 2 matrix representing the weights connecting the 1st layer and 0th layer.
+b^[1]: the 2 x 1 matrix of elements [1, 4], representing the biases for the 1st layer.
+
+Now we’ll use notation to describe the calculations instead of numbers:
+
+We matrix-multiply the weights W⁽¹⁾ by the nodes in the input layer, z⁽⁰⁾.
+For each node in the 1st layer, add their respective biases. This is the same as just overall adding the column vector b⁽¹⁾.
+
+![alt text](image-6.png)
+
+Just so we can double check our math, here are the calculations:
+
+$$
+\begin{bmatrix} 4 & 8 \\ 1 & 10 \end{bmatrix} \begin{bmatrix} 3 \\ 2 \end{bmatrix} + \begin{bmatrix} 1 \\ 4 \end{bmatrix} = \begin{bmatrix} 29 \\ 27 \end{bmatrix}
+$$
+
+We arrive at the same answer, so we know our formula is correct. Let’s put in words:
+
+> To get the values for the nodes in the next layer, we need to matrix multiply the weight matrix by the node values from the previous layer, and then add the bias values to the result.
+
+## Activation Functions
+
+Once we get a value for the neuron with the weight matrix multiplication and bias addition, we need to squish that value down into something our networks can deal with.
+
+An activation function does this modification. There are two important attributes an activation function must have:
+
+1. Must be nonlinear, as in it CANNOT be in the form g(z) = mz + b.
+2. Must compress the input to a predetermined range, like 0 to 1.
+
+Why?
+
+> Unimportant but nice intuition: Well, if the activation function were nonlinear, the best thing our neural network could do is simple linear regression. Essentially, it would just be a giant, sophisticated line of best fit predictor. We need nonlinearity to model complex functions.
+
+The activation function we will be using is the sigmoid function, which looks like so:
+
+![alt text](./Attachments/image2.png)
+
+We will use this equation because it most closely models how a real neuron works: they are either on or off, but also have a small transition window that’s kind of a half-on half-off thing.
+
+> A note for the future: the convention is to notate the activation function as g(z).
+
+The sigmoid function ranges between 0 and 1. As you go to the right, the sigmoid function output flatlines at 1, and as you go to the left, the sigmoid function output flatlines at 0.
+
+Now that we know what an activation function is, we can go back to our network from before:
+
+![alt text](image-7.png)
+
+The z^[1] calculation is just an intermediary step, where the first node in layer 1 has value 27, and the second node in layer 1 has value 29.
+
+Now we pass those z values into our sigmoid activation function
+g(z) = 1/(1 + e⁻ᶻ) to get back the actual values for nodes in a layer, which we’ll denote as a^[l].
+
+When we pass in 27 into g(z), we get g(27) = 0.99. For 29 into g(z), we get g(29) = 0.99.
+
+![alt text](image-8.png)
+
+Now we can actually represent the 1st layer as it truly is: a^[1] = [0.99, 0.99].
+
+Essentially, we’re following these steps:
+
+1. Calculate z⁽ˡ⁾, which we can consider as our unprocessed output.
+2. Calculate a⁽ˡ⁾, which we can consider as plugging in z⁽ˡ⁾ into our choice of activation function (sigmoid) to get the final processed output a⁽ˡ⁾, which represents the final values of nodes in a layer l.
+
+Let’s put these calculations into a formula:
+
+![alt text](image-9.png)
+
+So the feed forward process has these steps:
+
+1. Matrix multiply the weight matrix by the activations of the previous layer, and then add the bias matrix of the current layer. This gives you the pre-activated node values for a layer l, z^[l].
+2. Pass in the pre-activated layer z^[l] into sigmoid activation function g(z) to get a^[l]. This represents the final values of nodes in a layer.
+
+Before we completely generalize for any layer l, we have to talk about inputs and outputs.
+
+## Inputs and Outputs
+
+Going back to the tenets of machine learning, we need data for a machine to learn — lots of it.
+
+Returning to the cardiovascular disease example, we fed our network two inputs — their height and weight. What if we have 10,000 rows in a database, each representing a person’s height and weight? We’d have a 10,000 x 2 matrix of input data. We would call each person a training sample, and since we have records of 10,000 people, we have 10,000 training samples.
+
+We notate the matrix of input data as X.
+
+We also have a database of 10,000 rows, corresponding to the same people, each with a number that’s either 0 or 1.
+
+0 if they are not at risk for cardiovascular disease, and 1 if they are. This is what we want for our output data.
+
+We notate the matrix of output data as Y. Since the output data was a 1 dimensional vector, it’s better to make it a column vector matrix since that makes the math easier.
+
+Let’s pick one person to be our only training sample — Hamza, who weights 65 kgs and is 175 cm tall.
+
+We represent Hamza in the training sample as X^[i] for the ith training sample, which we will represent as X^[i] = [65, 175]
+
+![alt text](image-10.png)
+
+Let’s do the calculations for layer 1 and make sure our dimensions match:
+
+- a^[0] is our input layer with dimensions 2 x 1 since the input layer has 2 nodes.
+- a^[1] is the 1st layer activations with dimensions 3 x 1 since layer 1 has 3 nodes.
+- W^[1] is our weight matrix layer with dimensions n^[1] x n^[0] = 3 x 2.
+- b^[1] is the bias matrix for layer 1 with dimensions 3 x 1 since the first layer has 3 nodes.
+
+Here are the equations:
+
+$$z^{[1]} = W^{[1]} a^{[0]} + b^{[1]}$$
+
+$$a^{[1]} = g(z^{[1]})$$
+
+The great thing about the way we set up our notation is that we don’t actually have to check our math. As long as the matrix dimensions are correct and multiply correctly, we can be 99% sure our math is doing it’s thing.
+
+Let’s walk through the dimensions:
+
+![alt text](image-11.png)
+
+For any layer l, the following is the feed forward process for a neural network:
+
+$$z^{[l]} = W^{[l]} a^{[l-1]} + b^{[l]}$$
+
+$$a^{[l]} = g(z^{[l]})$$
+
+Once you get to the last layer L=3, you’ll get the final output of the network: a^[L].
+
+## The Output
+
+Note that all nodes in the network will have a value between 0 and 1 because of the sigmoid activation function, which allows us to model probability.
+
+In machine learning, we notate the output of a machine learning model in a special way: ŷ.
+
+ŷ represents the prediction of the network, and we compare ŷ to y (the true values we’re the testing the model on) to create an error metric for the model that measures how poorly the network predicts the stuff we want.
+
+Let’s go back to Hamza: what if the network predicts that Hamza, the training sample [65, 175] has a 0.72 probability of being at risk at cardiovascular disease, but it turns out Hamza’s true diagnosis is that he’s not at risk for cardiovascular disease.
+
+So when we compare our predicted value ŷ = 0.72 (72% probability of being at risk for cardiovascular disease) to y = 0 (no risk of cardiovascular disease), then the cost for our model is (predicted-expected), which equals 0.72.
+
+This simplistic cost model has the highest possible cost being 1 (completely wrong) and the lowest possible cost as 0 (completely right).
+
+Getting a cost of 0 means that our predicted value ŷ should be exactly equal to y, which means the cost ŷ-y = 0, which is what we want.
+
+Before we write the code for the feed forward process, let’s talk it through:
+
+1. Randomly initialize the weights and biases for the network.
+2. Do the feed forward process for each training sample.
+3. Get the ŷ at the end of the feed forward process for each training sample.
+4. Come up with a cost metric for the network across all training samples.
+
+The final step is to vectorize the entire process across all training examples.
+
+# Vectorization
+
+Cost calculations are only easy if we can vectorize across all training samples first.
+
+Let’s revisit the 10,000 records of height and weight data. The matrix of training input data we called X had dimensions 10,000 x 2.
+
+Vectorizing our training data means that instead of looping and doing the feed forward process for all training samples, we do the feed forward on all the training data at once.
+
+To make the future math easier, we transpose X into a 2 x 10,000 matrix, or more commonly referred to as n x m, where n is the number of features and m is the number of training samples.
+
+What do we mean by features? We can think of it as the number of variables we feed into the network.
+
+- Our network takes in the height and weight of person to predict whether or not they are at risk of cardiovascular disease.
+- Height and weight are the two variables we use an input for the network, so we call them our two features.
+
+Features, input layer, X — all interchangeable. So it’s a bit confusing to say X is an n x m matrix, when n^[0] x m is much easier to understand.
+
+So the input to our network is no longer a column vector with dimensions n⁽⁰⁾ × 1. Rather, we’ll represent it as many input layers at once using the input matrix X with dimensions n⁽⁰⁾ × m.
+
+We’ll modify the notation as follows:
+
+- X : the n^[0] x m matrix of training data. The same thing as the input layer.
+- A^[0]: the same thing as X, just notated differently to be compatible with the 0th layer alternate definition for the input layer.
+
+In general, we will represent the vectorized layer of activations across all training samples for a layer l as A^[l]. These vectorized activation layers will always have m (number of training samples) columns, and their number of rows is equal to the number of nodes in that layer, n^[l].
+
+> Sidenote: Although we’re always technically dealing with matrices, we only notate a matrix with a capital letter if it has more than one column, as in it can’t be shaped into a vector. So now our activations
+
+We don’t vectorize the weights and biases of our network because we only want one copy of the weights and biases to generalize for all training samples.
+
+Let’s revisit the math, keeping in mind the following:
+
+n^[0] : 2
+n^[1] : 3
+
+![alt text](image-12.png)
+
+1. We multiply the weights matrix of dimensions 3 x 2 by the vectorized input layer of dimensions 2 x m to get a 3 x m matrix as a result.
+2. It’s impossible to add a 3 x 1 matrix and a 3 x m matrix together. The bias matrix is 3 x 1, but we need to stretch it to have dimensions 3 x m by copying it over and over m times. This process is called broadcasting. Then we can just add two 3 x m matrices together to get Z^[1] as a 3 x m matrix.
+
+For the final activation output:
+
+$$A^{[1]} = g(Z^{[1]})$$
+
+We know that both Z^[1] and A^[1] have the same dimensions, so this is fairly easy.
+
+Let’s expand this for any layer l:
+
+$$Z^{[l]} = W^{[l]} A^{[l-1]} + b^{[l]}$$
+
+$$A^{[l]} = g(Z^{[l]})$$
+
+- Z^[l] : pre-activation values for layer l, vectorized across all training samples. Has dimensions n^[l] x m.
+- A^[l] : post-activation node values for layer l, vectorized across all training samples. Has dimensions n^[l] x m.
+- A^[l-1] : node values for layer l-1, vectorized across all training samples. Has dimensions n^[l-1] x m.
+- W^[l]: matrix of weights between layer l-1 to l, with dimensions n⁽ˡ⁾ × n⁽ˡ⁻¹⁾.
