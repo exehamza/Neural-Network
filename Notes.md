@@ -2,7 +2,7 @@
 
 When you first use a machine for machine learning, the predictions it makes are utter trash. So we “punish” the model just like how we “punish” a child by telling them that they’re wrong. But for machines, we take it one step further — we tell them _how_ wrong they are, which we call the **cost** of the model.
 
-Let’s say we train a model to classify cats and dogs, and we test it by giving three images of dogs. It instead classifies all of them as cats.
+Let’s say we train a model to classify cats and dogs, and we test it by giving three ./Attachments/images of dogs. It instead classifies all of them as cats.
 
 It got $0/3$ right, so it obviously did pretty bad. But $1/3$ is a better a score than $0/3$, and $2/3$ even more so. We can quantify the rate of errors through cost, with a basic implementation as follows:
 
@@ -178,7 +178,7 @@ So following that biological intuition, we represent networks as a collection of
     
 - We connect nodes to other nodes using **weights**, which work as multipliers to values.
 
-![alt text](image.png)
+![alt text](./Attachments/image.png)
 
 In this first layer, we have two nodes. We observe three things:
 
@@ -262,7 +262,7 @@ So our neural network will compute a cost function $C$ that includes all those w
 
 ## Layers of a Network
 
-Think of the standard image of a brain: you think of a neurons connecting to other neurons for miles and miles, not a giant wall of neurons linked side by side.
+Think of the standard ./Attachments/image of a brain: you think of a neurons connecting to other neurons for miles and miles, not a giant wall of neurons linked side by side.
 
 Neural network layers are based on the same premise. We have three types of layers:
 
@@ -291,7 +291,7 @@ We count layers starting at the first hidden layer, excluding the input layer (i
 
 Let's take the following example:
 
-![alt text](image-2.png)
+![alt text](./Attachments/image-2.png)
 
 In the above network, we have two hidden layers and one output layer, so we have **3** layers total.
 
@@ -322,7 +322,7 @@ We found out how many weights there are in between the 0th and 1st layers, but w
 
 Here $l = 1$, so $n^{[l]} = 3$ (number of nodes in layer $1$), and $n^{[l-1]} = 2$ (number of nodes in layer $0$). We get $3 \times 2 = 6$ weights, just like before.
 
-![alt text](image-4.png)
+![alt text](./Attachments/image-4.png)
 
 Here is our goal:
 
@@ -429,7 +429,7 @@ There’s almost nothing new here — we just have to generalize the process.
 
 Let’s go back to our example, but now to generalize feed forward we need to describe this mathematical process using our neural network notation:
 
-![alt text](image-5.png)
+![alt text](./Attachments/image-5.png)
 
 For now, let’s represent the column vector matrix of nodes in a layer as $z^{[l]}$ for some layer $l$.
 
@@ -450,7 +450,7 @@ We matrix-multiply the weights $W^{[1]}$ by the nodes in the input layer, $z^{[0
 
 For each node in the 1st layer, add their respective biases. This is the same as just overall adding the column vector $b^{[1]}$.
 
-![alt text](image-6.png)
+![alt text](./Attachments/image-6.png)
 
 Just so we can double check our math, here are the calculations:
 
@@ -477,6 +477,8 @@ Why?
 
 The activation function we will be using is the sigmoid function, which looks like so:
 
+![alt text](./Attachments/image19.png)
+
 We will use this equation because it most closely models how a real neuron works: they are either on or off, but also have a small transition window that’s kind of a half-on half-off thing.
 
 > A note for the future: the convention is to notate the activation function as $g(z)$.
@@ -485,7 +487,7 @@ The sigmoid function ranges between $0$ and $1$. As you go to the right, the sig
 
 Now that we know what an activation function is, we can go back to our network from before:
 
-![alt text](image-7.png)
+![alt text](./Attachments/image-7.png)
 
 The $z^{[1]}$ calculation is just an intermediary step, where the first node in layer $1$ has value $27$, and the second node in layer $1$ has value $29$.
 
@@ -493,7 +495,7 @@ Now we pass those $z$ values into our sigmoid activation function $g(z) = \frac{
 
 When we pass in $27$ into $g(z)$, we get $g(27) = 0.99$. For $29$ into $g(z)$, we get $g(29) = 0.99$.
 
-![alt text](image-8.png)
+![alt text](./Attachments/image-8.png)
 
 Now we can actually represent the 1st layer as it truly is: $a^{[1]} = [0.99, 0.99]$.
 
@@ -506,7 +508,7 @@ Essentially, we’re following these steps:
 
 Let’s put these calculations into a formula:
 
-![alt text](image-9.png)
+![alt text](./Attachments/image-9.png)
 
 So the feed forward process has these steps:
 
@@ -535,7 +537,7 @@ Let’s pick one person to be our only training sample — Hamza, who weights 65
 
 We represent Hamza in the training sample as $X^{[i]}$ for the $i\text{th}$ training sample, which we will represent as $X^{[i]} = [65, 175]$
 
-![alt text](image-10.png)
+![alt text](./Attachments/image-10.png)
 
 Let’s do the calculations for layer $1$ and make sure our dimensions match:
 
@@ -557,7 +559,7 @@ The great thing about the way we set up our notation is that we don’t actually
 
 Let’s walk through the dimensions:
 
-![alt text](image-11.png)
+![alt text](./Attachments/image-11.png)
 
 For any layer $l$, the following is the feed forward process for a neural network:
 
@@ -635,7 +637,7 @@ Let’s revisit the math, keeping in mind the following:
     
 - $n^{[1]}: 3$
 
-![alt text](image-12.png)
+![alt text](./Attachments/image-12.png)
 
 1. We multiply the weights matrix of dimensions $3 \times 2$ by the vectorized input layer of dimensions $2 \times m$ to get a $3 \times m$ matrix as a result.
     
