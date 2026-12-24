@@ -1,3 +1,5 @@
+# Code Implementation
+
 ```python
 n = [2, 3, 3, 1]
 print("layer 0 / input layer size", n[0])
@@ -26,7 +28,7 @@ print("bias for layer 2 shape:", b2.shape)
 print("bias for layer 3 shape:", b3.shape)
 ```
 
-```
+```txt
 Weights for layer 1 shape: (3, 2)
 Weights for layer 2 shape: (3, 3)
 Weights for layer 3 shape: (1, 3)
@@ -306,7 +308,7 @@ def backprop_layer_3(y_hat, Y, m, A2, W3):
   return dC_dW3, dC_db3, dC_dA2
 ```
 
-```
+```txt
 y_hat, cache = feed_forward(A0)
 dC_dW3, dC_db3, dC_dA2 = backprop_layer_3(
   y_hat, 
@@ -374,7 +376,7 @@ def backprop_layer_1(propagator_dC_dA1, A1, A0, W1):
   return dC_dW1, dC_db1
 ```
 
-```
+```txt
 y_hat, cache = feed_forward(A0)
 
 dC_dW3, dC_db3, dC_dA2 = backprop_layer_3(
