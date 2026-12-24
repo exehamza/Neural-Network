@@ -662,18 +662,5 @@ $$A^{[l]} = g(Z^{[l]})$$
 - $A^{[l-1]}$: node values for layer $l-1$, vectorized across all training samples. Has dimensions $n^{[l-1]} \times m$.
     
 - $W^{[l]}$: matrix of weights between layer $l-1$ to $l$, with dimensions $n^{[l]} \times n^{[l-1]}$.
-    
-
-**Small standardization and math catches from the original text** (kept original wording/values in the body above except for superscript standardization):
-
-- **Superscript standardization:** Mixed forms (`n^{(1)}`, `n^[l]`, `n⁽ˡ⁾`, `W⁽¹⁾`, `l1`) were unified to bracket superscripts (`$n^{[l]}$`, `$W^{[1]}$`, `$l-1$`) to match your display equations.
-    
-- **Chain rule example:** Substituting $x = 3a^2$ and $y = 4b^2$ into $v = 3x^5 + 4y^2$ gives $v = 3(243a^{10}) + 64b^4 = 729a^{10} + 64b^4$, not $9a^{10} + 64b^4$.
-    
-- **Matrix shape under Weights:** $\begin{bmatrix} 2 & 3 \end{bmatrix}\begin{bmatrix} 5 & 6 & 7 \\ 8 & 9 & 10 \end{bmatrix}$ is $(1 \times 2)(2 \times 3)$, which produces a $1 \times 3$ **row** vector, not a $3 \times 1$ column vector (the transposed form right after it gives the $3 \times 1$ column vector).
-    
-- **Activation Functions wording & order:** The quote says "if the activation function were **nonlinear**" where it means **linear**, and the paragraph below the feed-forward matrix flips the entries ($27$ and $29$ vs. $\begin{bmatrix} 29 \\ 27 \end{bmatrix}$).
-    
-- **Matrix notation sidenote:** The sidenote under Vectorization cuts off at `So now our activations`, and the Weights quote says `number of numbers` instead of `number of nodes`.
 
 
